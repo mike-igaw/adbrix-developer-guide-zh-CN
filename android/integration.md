@@ -1,6 +1,6 @@
 # 集成指南
 
-本文档介绍如何将 Adbrix Android SDK 集成到 Android 应用中。安装 Adbrix SDK 后，即可使用事件分析功能。
+本文档介绍如何将 Adbrix Android SDK 集成到 Android 应用中。安装 Adbrix SDK 后，即可使用事件（用户行为）分析和归因分析功能。
 
 如需了解更多信息，请参阅 [资源与示例](https://adbrix.gitbook.io/developer-guide/common/resource-and-sample)。
 
@@ -8,7 +8,7 @@
 
 ## 创建应用
 
-请在 [Adbrix 控制台](https://console.adbrix.ai/) 的 `应用设置/应用信息` 页面中创建应用，获取 SDK 初始化所需的 **Application Key** 和 **Secret Key**。
+请在 [Adbrix 控制台](https://console.adbrix.ai/) 的 `应用设置（앱설정）/ 应用信息（앱정보）` 页面中创建应用，获取 SDK 初始化所需的 **Application Key** 和 **Secret Key**。
 
 ![appinfo](https://3478783164-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2FnJIV3KSW5duLCA7m693B%2Fuploads%2Fgit-blob-6228fd98bac706c18facda8b3b9116f69ff3f57d%2Fappinfo.png?alt=media)
 
@@ -122,7 +122,7 @@ override fun onCreate() {
 ### 3. 在 onCreate() 方法中编写以下代码。
 
 > ℹ️ **INFO**
-> Application KEY 和 SECRET KEY 可在 [Adbrix Console](https://console.adbrix.ai/) 的 `应用设置 > 应用信息` 中查看。
+> Application KEY 和 SECRET KEY 可在 [Adbrix Console](https://console.adbrix.ai/) 的 `应用设置（앱설정）> 应用信息（앱정보）` 中查看。
 
 **[ Java ]**
 
@@ -234,16 +234,16 @@ Adbrix.getInstance().init(this, "{YOUR_APPLICATION_KEY}", "{YOUR_SECRET_KEY}", c
 
 # 深度链接打开分析
 
-当用户点击包含深度链接信息的追踪链接时，将启动深度链接中设置的 [Activity](https://developer.android.com/reference/android/app/Activity)。如果没有深度链接信息，则会启动具有 `android.intent.action.MAIN` Action 的 Activity。
+当用户点击包含深度链接信息的归因链接（Tracking Link）时，将启动深度链接中设置的 [Activity](https://developer.android.com/reference/android/app/Activity)。如果没有深度链接信息，则会启动具有 `android.intent.action.MAIN` Action 的 Activity。
 
 > ℹ️ **INFO**
-> 有关在 Activity 中集成深度链接的方法，请参阅 Android 提供的 [创建应用内容的深度链接](https://developer.android.com/training/app-links/deep-linking?hl=ko) 文档。
+> 有关在 Activity 中集成深度链接的方法，请参阅 Android 提供的 [创建应用内容的深度链接](https://developer.android.com/training/app-links/deep-linking?hl=zh-cn) 文档。
 
 ## 集成深度链接
 
 ### 在 Activity 中应用 Intent
 
-为了追踪深度链接，请在由深度链接启动的 Activity 中添加 `setIntent()`。
+为了分析深度链接打开行为，请在由深度链接启动的 Activity 中添加 `setIntent()`。
 
 > ⚠️ **WARNING**
 > 当 Activity 已在运行时（launchMode 为 singleTop/singleTask 的情况），要接收新的深度链接，必须在 onNewIntent 中更新 Intent。
@@ -254,7 +254,7 @@ Adbrix.getInstance().init(this, "{YOUR_APPLICATION_KEY}", "{YOUR_SECRET_KEY}", c
 @Override
 protected void onNewIntent(Intent intent) {
     super.onNewIntent(intent);
-    // 전달받은 새로운 인텐트로 교체해야 SDK가 정상적으로 데이터를 추출합니다.
+    // 必须替换为新接收到的 Intent，SDK 才能正常提取数据。
     setIntent(intent);
 }
 ```
@@ -264,7 +264,7 @@ protected void onNewIntent(Intent intent) {
 ```kotlin
 override fun onNewIntent(intent: Intent?) {
     super.onNewIntent(intent)
-    // 전달받은 새로운 인텐트로 교체해야 SDK가 정상적으로 데이터를 추출합니다.
+    // 必须替换为新接收到的 Intent，SDK 才能正常提取数据。
     setIntent(intent)
 }
 ```
@@ -278,7 +278,7 @@ override fun onNewIntent(intent: Intent?) {
 
 **android:scheme**
 
-> 必须与控制台中 `效果衡量 > 效果衡量设置 > 广告落地页设置` 中设置的 **深度链接 Scheme** 一致。
+> 必须与控制台中 `归因分析（성과측정）> 归因设置（효과측정설정）> 广告落地页设置（광고랜딩설정）` 中设置的 **深度链接 Scheme** 一致。
 
 这是用于识别应用的唯一地址，通常使用服务名称。
 
@@ -286,7 +286,7 @@ override fun onNewIntent(intent: Intent?) {
 
 **android:host**
 
-> 必须与控制台中 `效果衡量 > 追踪链接 > 深度链接 Path 方式` 创建追踪链接时在 **深度链接 Path** 字段中输入的值一致。
+> 必须与控制台中 `归因分析（성과측정）> 归因链接（트래킹링크）> 深度链接 Path 方式` 创建归因链接时在 **深度链接 Path** 字段中输入的值一致。
 
 这是用于区分应用内特定页面的值。
 
@@ -308,18 +308,18 @@ override fun onNewIntent(intent: Intent?) {
 
 ## 集成 App Links（可选）
 
-应用 Android App Links 后，点击深度链接时无需显示"选择打开方式"对话框，应用将直接启动。为此，需要在追踪服务器与应用之间完成所有权验证（Verification）流程。
+应用 Android App Links 后，点击深度链接时无需显示"选择打开方式"对话框，应用将直接启动。为此，需要在归因服务器与应用之间完成所有权验证（Verification）流程。
 
 **自定义域名设置**
 
-在 `效果衡量 > 效果衡量设置 > 域名设置` 中，使用自定义（品牌、ABX）域名设置为主域名。
+在 `归因分析（성과측정）> 归因设置（효과측정설정）> 域名设置（도메인설정）` 中，使用自定义（品牌、ABX）域名设置为主域名。
 
 > ⚠️ **WARNING**
-> 追踪链接原始域名无法用作 App Links。如果没有自定义域名，请创建新域名。
+> 归因链接原始域名无法用作 App Links。如果没有自定义域名，请创建新域名。
 
 ### 注册 SHA256 Cert Fingerprints
 
-在 `效果衡量 > 效果衡量设置 > 广告落地页设置` 中注册 SHA256 Cert Fingerprints。
+在 `归因分析（성과측정）> 归因设置（효과측정설정）> 广告落地页设置（광고랜딩설정）` 中注册 SHA256 Cert Fingerprints。
 
 **SHA256 指纹提取方法**
 
@@ -358,10 +358,10 @@ keytool -list -v -keystore [键库文件路径] -alias [别名]
 
 - `android:scheme`：为使用 App Links，需设置为 **https**。
 - `android:autoVerify`：在应用安装时，为使 Google 系统能够验证服务器上的 `assetlinks.json`，必须设置为 **true**。
-- `android:host`：输入已获取的追踪链接的域名（Host）。
-- `android:pathPrefix`：仅需精确输入从域名之后到包含 Application Key 的路径。不要包含之后的追踪 ID 或参数。
+- `android:host`：输入已获取的归因链接的域名（Host）。
+- `android:pathPrefix`：仅需精确输入从域名之后到包含 Application Key 的路径。不要包含之后的归因链接 ID 或参数。
 
-**追踪链接示例**
+**归因链接示例**
 
 ```http
 https://click2.igaworks.com/api/v1/click/mHZYsiYiSUmjIWN1Llt46A/HLJENPSt0kSSdXpj78RErg?abx_tracker_id=HLJENPSt0kSSdXpj78RErg
@@ -384,12 +384,12 @@ https://click2.igaworks.com/api/v1/click/mHZYsiYiSUmjIWN1Llt46A/HLJENPSt0kSSdXpj
 </intent-filter>
 ```
 
-## 创建追踪链接
+## 创建归因链接
 
-根据已设置的 Scheme 和 Host 信息，在 `效果衡量 > 追踪链接 > 创建追踪链接` 中创建追踪链接。
+根据已设置的 Scheme 和 Host 信息，在 `归因分析（성과측정）> 归因链接（트래킹링크）> 创建归因链接` 中创建归因链接。
 
 > ℹ️ **INFO**
-> 有关追踪链接的创建方法，请参阅用户指南中的 [追踪链接](https://adbrix.gitbook.io/user-guide/undefined-2/publish-your-docs) 文档。
+> 有关归因链接的创建方法，请参阅用户指南中的 [归因链接](https://adbrix.gitbook.io/user-guide/undefined-2/publish-your-docs) 文档。
 
 [Table]
 
@@ -397,12 +397,12 @@ https://click2.igaworks.com/api/v1/click/mHZYsiYiSUmjIWN1Llt46A/HLJENPSt0kSSdXpj
 > **集成验证流程**
 >
 > 1. 开发者在应用中注册 `adbrix://main` 并发布。
-> 2. 营销人员在控制台中将 Path 指定为 `main`，创建追踪链接。
-> 3. 点击该追踪链接后，将启动应用中具有 `main` Host 的 Activity。
+> 2. 营销人员在控制台中将 Path 指定为 `main`，创建归因链接。
+> 3. 点击该归因链接后，将启动应用中具有 `main` Host 的 Activity。
 
 ## 处理延迟深度链接（可选）
 
-SDK 会在未安装应用的用户点击追踪链接并安装应用后，自动执行深度链接。如需手动处理延迟深度链接，可调用以下方法阻止自动执行深度链接。
+SDK 会在未安装应用的用户点击归因链接并安装应用后，自动执行深度链接。如需手动处理延迟深度链接，可调用以下方法阻止自动执行深度链接。
 
 ```java
 blockDeferredDeepLinkLaunch(AdbrixDeferredDeepLinkListener listener): void

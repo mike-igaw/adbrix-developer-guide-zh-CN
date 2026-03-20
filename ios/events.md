@@ -1,6 +1,6 @@
 # 事件
 
-本文档介绍了使用 Adbrix SDK 分析用户行为所需执行的操作。使用前必须先完成 [SDK 集成](https://adbrix.gitbook.io/developer-guide/platform/ios/integration)。
+本文档介绍了使用 Adbrix SDK 记录和分析用户应用内行为事件（Event，即用户在应用中的操作，如登录、购买、浏览商品等）所需执行的操作。使用前必须先完成 [SDK 集成](https://adbrix.gitbook.io/developer-guide/platform/ios/integration)。
 
 # 注意事项
 
@@ -942,7 +942,7 @@ Adbrix.shared().logEvent(name: ABEvent.LEVEL_ACHIEVED, properties: properties)
 
 # 自定义事件
 
-用户可以自行输入任意事件名称和属性的事件。标准事件也可以在 DFINERY 控制台中添加自定义属性来使用。
+自定义事件允许您自行定义事件名称和属性，用于记录业务特有的用户行为。标准事件也可以在 DFINERY 控制台中添加自定义属性来使用。
 
 **无属性的情况**
 

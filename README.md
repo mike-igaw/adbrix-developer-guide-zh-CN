@@ -14,7 +14,7 @@ Adbrix SDK 开发者集成指南的简体中文翻译版本。
 |------|------|
 | [集成指南](./android/integration.md) | SDK 安装、初始化、深度链接等 |
 | [事件](./android/events.md) | 标准事件、自定义事件、电商/游戏事件 |
-| [隐私保护](./android/privacy/) | SDK 禁用/恢复、自动收集数据、Google Play 数据披露 |
+| [隐私保护](./android/privacy/) | SDK 禁用/恢复、自动收集数据、Google Play 数据安全披露 |
 
 ### [iOS](./ios/)
 

@@ -6,7 +6,7 @@ Adbrix Android SDK 开发者指南。
 
 - [集成指南](./integration.md) — SDK 安装、初始化、深度链接配置
 - [事件](./events.md) — 标准事件、自定义事件、电商/游戏事件
-- [隐私保护](./privacy/) — SDK 禁用/恢复、自动收集数据、Google Play 数据披露
+- [隐私保护](./privacy/) — SDK 禁用/恢复、自动收集数据、Google Play 数据安全披露
 
 ## SDK 支持环境
 

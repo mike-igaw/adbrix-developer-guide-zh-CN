@@ -166,15 +166,15 @@ Adbrix.shared().sdkInit(
 
 ### 自定义域名设置
 
-在 Adbrix 控制台的 `效果衡量 > 效果衡量设置 > 域名设置` 中，使用自定义（品牌、ABX）域名设置主域名。
+在 Adbrix 控制台的 `归因分析（성과측정）> 归因设置（효과측정설정）> 域名设置（도메인 설정）` 中，使用自定义（品牌、ABX）域名设置主域名。
 
 > ℹ️ **INFO**
-> 追踪链接的原始域名不能用作 Universal Links。如果没有自定义域名，请创建新域名。
+> 归因链接（Tracking Link）的原始域名不能用作 Universal Links。如果没有自定义域名，请创建新域名。
 >
 
 ### 注册 Application Identifier
 
-在 Adbrix 控制台的 `效果衡量 > 效果衡量设置 > 广告落地页设置` 中注册 Application Identifier。
+在 Adbrix 控制台的 `归因分析（성과측정）> 归因设置（효과측정설정）> 广告落地页设置（광고 랜딩페이지 설정）` 中注册 Application Identifier。
 
 ### 注册 Associated Domains
 
@@ -184,7 +184,7 @@ Adbrix.shared().sdkInit(
 > 品牌域名需要部署 Apple 的 [apple-app-site-association](https://developer.apple.com/documentation/xcode/supporting-universal-links-in-your-app) 文件。
 >
 
-### 追踪链接示例
+### 归因链接示例
 
 ```
 https://click2.igaworks.com/api/v1/click/mHZ.....

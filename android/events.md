@@ -1,6 +1,8 @@
 # 事件
 
-本文档介绍了使用 Adbrix SDK 分析用户行为所需执行的操作。使用前需先完成 [SDK 集成](https://adbrix.gitbook.io/developer-guide/platform/android/integration)。
+事件（Event）是指用户在应用内的行为操作，如登录、购买、加入购物车等。通过 Adbrix SDK 记录事件，可在 DFINERY 控制台中分析用户行为数据。
+
+本文档介绍如何使用 Adbrix SDK 记录和分析用户事件。开始前请先完成 [SDK 集成](https://adbrix.gitbook.io/developer-guide/platform/android/integration)。
 
 # 注意事项
 
@@ -11,43 +13,43 @@
 
 ## 事件属性设置注意事项
 
-1. **最多只能处理 100 个属性**
-    - 一次设置超过 100 个属性将不会生效。
+1. **单次最多支持 100 个属性**
+    - 超过 100 个属性时，整个事件属性将不会生效。
 2. **Key 值限制**
     - 必须为**字符串类型（String）**，最少 **2个字符**，最多 **32个字符**。
     - **仅可使用英文小写字母、数字和 **`**_**`。
 3. **Value 值限制**
     - 最多可输入 **1024 字节**。
-    - 值不能使用 `null`。
+    - 不支持 `null` 值。
     - 支持的类型：**Long, Double, Boolean, String**。
 4. **标准事件属性类型限制**
     - 只能使用规定的类型，不可随意更改。
-5. **验证失败时不生效**
-    - 不满足条件的属性将被**自动排除**。
+5. **校验失败时不生效**
+    - 不满足上述条件的属性将被**自动忽略**。
 
 # 记录事件
 
-使用 `logEvent` 方法记录用户事件。[标准事件](#)提供常量。
+调用 `logEvent` 方法记录用户事件。[标准事件](#标准事件)已提供预定义常量，可直接使用。
 
 ```java
 void logEvent(String eventName)
 void logEvent(String eventName, JSONObject properties)
 ```
 
-各参数含义如下：
+参数说明：
 
-- `eventName`：事件名称
-- `properties`：事件属性
+- `eventName`：事件名称（String）
+- `properties`：事件属性（JSONObject，可选）
 
 ## 记录事件示例
 
 **[ Java ]**
 
 ```java
-// 没有属性的情况
+// 不带属性
 Adbrix.getInstance().logEvent(ABEvent.SIGN_UP);
 
-// 有属性的情况
+// 带属性
 JSONObject properties = new JSONObject();
 properties.put(ABEventProperty.SHARING_CHANNEL, ABSharingChannel.KAKAOTALK);
 Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties);
@@ -57,10 +59,10 @@ Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties);
 **[ Kotlin ]**
 
 ```kotlin
-// 没有属性的情况
+// 不带属性
 Adbrix.getInstance().logEvent(ABEvent.SIGN_UP)
 
-// 有属性的情况
+// 带属性
 val properties = JSONObject()
 properties.put(ABEventProperty.SHARING_CHANNEL, ABSharingChannel.KAKAOTALK)
 Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties)
@@ -69,11 +71,11 @@ Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties)
 
 # 标准事件及属性
 
-标准事件、标准事件属性和商品属性如下所示。
+以下列出了 SDK 预定义的标准事件、标准事件属性及商品属性。
 
 ## 标准事件
 
-标准事件名称以预定义的静态常量提供，如下所示。
+标准事件名称以预定义的静态常量提供，可直接在代码中引用。
 
 | 常量 | 事件名称 | 显示名称 |
 | --- | --- | --- |
@@ -103,7 +105,7 @@ Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties)
 
 ## 标准事件属性
 
-标准事件的属性名称以预定义的静态常量提供，如下所示。
+标准事件的属性名称以预定义的静态常量提供，可直接在代码中引用。
 
 | 常量 | 事件属性名称 | 类型 | 显示名称 |
 | --- | --- | --- | --- |
@@ -131,7 +133,7 @@ Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties)
 
 ## 商品属性
 
-以下是在 ABEventProperty.ITEMS 中以数组形式存储的商品标准事件属性信息。
+以下是 `ABEventProperty.ITEMS` 数组中每个商品对象支持的属性。
 
 | 常量 | 事件属性名称 | 类型 | 说明 | 必填 |
 | --- | --- | --- | --- | --- |
@@ -147,11 +149,11 @@ Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties)
 | `ABEventProperty.ITEM_CATEGORY4` | `category4` | String | 商品分类4 | X |
 | `ABEventProperty.ITEM_CATEGORY5` | `category5` | String | 商品分类5 | X |
 
-# 标准用户分析事件使用示例
+# 用户行为标准事件示例
 
 ## 登录
 
-表示用户登录服务的事件。
+用户登录应用时触发的事件。
 
 **[ Java ]**
 
@@ -168,7 +170,7 @@ Adbrix.getInstance().logEvent(ABEvent.LOGIN)
 
 ## 退出登录
 
-表示用户从应用退出登录的事件。
+用户退出登录时触发的事件。
 
 **[ Java ]**
 
@@ -183,11 +185,11 @@ Adbrix.getInstance().logEvent(ABEvent.LOGOUT)
 ```
 
 
-# 标准通用事件使用示例
+# 通用标准事件示例
 
 ## 注册
 
-表示用户注册为会员的事件。
+用户完成注册时触发的事件。
 
 **[ Java ]**
 
@@ -222,7 +224,7 @@ Adbrix.getInstance().logEvent(ABEvent.SIGN_UP, properties)
 
 ## 应用更新
 
-应用中发生的应用更新事件。
+用户完成应用版本更新时触发的事件。
 
 **[ Java ]**
 
@@ -260,7 +262,7 @@ Adbrix.getInstance().logEvent(ABEvent.APP_UPDATE, properties)
 
 ## 邀请用户
 
-应用中发生的邀请事件。
+用户邀请其他人使用应用时触发的事件。
 
 **[ Java ]**
 
@@ -295,7 +297,7 @@ Adbrix.getInstance().logEvent(ABEvent.INVITE, properties)
 
 ## 使用积分
 
-应用中发生的现金货币使用事件。
+用户使用应用内积分或虚拟货币时触发的事件。
 
 **[ Java ]**
 
@@ -312,7 +314,7 @@ Adbrix.getInstance().logEvent(ABEvent.USE_CREDIT)
 
 ## 购买
 
-表示用户购买商品或服务的事件。
+用户完成商品或服务购买时触发的事件。
 
 **[ Java ]**
 
@@ -388,11 +390,11 @@ Adbrix.getInstance().logEvent(ABEvent.PURCHASE, properties)
 | `ABEventProperty.DELIVERY_CHARGE` | Double | 运费 | X |
 | `ABEventProperty.DISCOUNT` | Double | 折扣金额 | X |
 
-# 标准电商事件使用示例
+# 电商标准事件示例
 
 ## 进入首页
 
-表示用户进入应用首页的事件。
+用户进入应用首页时触发的事件。
 
 **[ Java ]**
 
@@ -409,7 +411,7 @@ Adbrix.getInstance().logEvent(ABEvent.VIEW_HOME)
 
 ## 进入分类
 
-表示用户进入分类（专题）页面的事件。
+用户浏览商品分类页面时触发的事件。
 
 **[ Java ]**
 
@@ -479,7 +481,7 @@ Adbrix.getInstance().logEvent(ABEvent.CATEGORY_VIEW, properties)
 
 ## 查看商品详情
 
-表示用户查看特定商品详细信息的事件。
+用户查看商品详情页时触发的事件。
 
 **[ Java ]**
 
@@ -542,7 +544,7 @@ Adbrix.getInstance().logEvent(ABEvent.PRODUCT_VIEW, properties)
 
 ## 加入购物车
 
-表示用户将商品添加到购物车的事件。
+用户将商品加入购物车时触发的事件。
 
 **[ Java ]**
 
@@ -605,7 +607,7 @@ Adbrix.getInstance().logEvent(ABEvent.ADD_TO_CART, properties)
 
 ## 添加收藏
 
-表示用户将商品添加到收藏列表的事件。
+用户将商品添加到收藏夹时触发的事件。
 
 **[ Java ]**
 
@@ -668,7 +670,7 @@ Adbrix.getInstance().logEvent(ABEvent.ADD_TO_WISHLIST, properties)
 
 ## 确认订单
 
-表示用户在支付前进行最终确认的事件。
+用户在支付前确认订单信息时触发的事件。
 
 **[ Java ]**
 
@@ -740,7 +742,7 @@ Adbrix.getInstance().logEvent(ABEvent.REVIEW_ORDER, properties)
 
 ## 取消订单
 
-表示用户取消已购买的订单并退款的事件。
+用户取消订单并申请退款时触发的事件。
 
 **[ Java ]**
 
@@ -809,7 +811,7 @@ Adbrix.getInstance().logEvent(ABEvent.REFUND, properties)
 
 ## 搜索商品
 
-表示用户搜索商品并查看结果的事件。
+用户搜索商品时触发的事件。
 
 **[ Java ]**
 
@@ -875,7 +877,7 @@ Adbrix.getInstance().logEvent(ABEvent.SEARCH, properties)
 
 ## 分享商品
 
-表示用户分享商品的事件。
+用户分享商品时触发的事件。
 
 **[ Java ]**
 
@@ -941,7 +943,7 @@ Adbrix.getInstance().logEvent(ABEvent.SHARE, properties)
 
 ## 查看商品列表
 
-表示用户查看商品列表的事件。
+用户浏览商品列表页时触发的事件。
 
 **[ Java ]**
 
@@ -1004,7 +1006,7 @@ Adbrix.getInstance().logEvent(ABEvent.LIST_VIEW, properties)
 
 ## 查看购物车
 
-表示用户查看购物车的事件。
+用户查看购物车页面时触发的事件。
 
 **[ Java ]**
 
@@ -1067,7 +1069,7 @@ Adbrix.getInstance().logEvent(ABEvent.CART_VIEW, properties)
 
 ## 输入支付信息
 
-表示用户输入支付信息的事件。
+用户录入支付信息时触发的事件。
 
 **[ Java ]**
 
@@ -1082,11 +1084,11 @@ Adbrix.getInstance().logEvent(ABEvent.PAYMENT_INFO_ADDED)
 ```
 
 
-# 标准游戏事件使用示例
+# 游戏标准事件示例
 
 ## 完成教程
 
-应用中发生的教程完成事件。
+用户完成新手教程时触发的事件。
 
 **[ Java ]**
 
@@ -1121,7 +1123,7 @@ Adbrix.getInstance().logEvent(ABEvent.TUTORIAL_COMPLETED, properties)
 
 ## 创建角色
 
-应用中发生的角色创建事件。
+用户创建游戏角色时触发的事件。
 
 **[ Java ]**
 
@@ -1138,7 +1140,7 @@ Adbrix.getInstance().logEvent(ABEvent.CHARACTER_CREATED)
 
 ## 通关关卡
 
-应用中发生的关卡通关事件。
+用户通关游戏关卡时触发的事件。
 
 **[ Java ]**
 
@@ -1173,7 +1175,7 @@ Adbrix.getInstance().logEvent(ABEvent.STAGE_CLEARED, properties)
 
 ## 达到等级
 
-应用中发生的等级达成事件。
+用户达到新等级时触发的事件。
 
 **[ Java ]**
 
@@ -1208,9 +1210,9 @@ Adbrix.getInstance().logEvent(ABEvent.LEVEL_ACHIEVED, properties)
 
 # 自定义事件
 
-用户可以自行输入任意事件名称和属性来记录的事件。标准事件也可以在 DFINERY 控制台中添加自定义属性使用。
+除标准事件外，您还可以自定义事件名称和属性来记录业务特有的用户行为。标准事件同样支持在 DFINERY 控制台中添加自定义属性。
 
-**没有属性的情况**
+**不带属性**
 
 **[ Java ]**
 
@@ -1225,13 +1227,13 @@ Adbrix.getInstance().logEvent("CUSTOM_EVENT_NAME", null)
 ```
 
 
-**有属性的情况**
+**带属性**
 
 **[ Java ]**
 
 ```java
 JSONObject properties = new JSONObject();
-properties.put("CUSTOM_PROPERTY_KEY", "CUSTOM_PROPERTY_VALUE");//用户自定义属性值（可选）
+properties.put("CUSTOM_PROPERTY_KEY", "CUSTOM_PROPERTY_VALUE");// 自定义属性键值对
 Adbrix.getInstance().logEvent("CUSTOM_EVENT_NAME", properties);
 ```
 
@@ -1239,6 +1241,6 @@ Adbrix.getInstance().logEvent("CUSTOM_EVENT_NAME", properties);
 
 ```kotlin
 val properties = JSONObject()
-properties.put("CUSTOM_PROPERTY_KEY", "CUSTOM_PROPERTY_VALUE")//用户自定义属性值（可选）
+properties.put("CUSTOM_PROPERTY_KEY", "CUSTOM_PROPERTY_VALUE")// 自定义属性键值对
 Adbrix.getInstance().logEvent("CUSTOM_EVENT_NAME", properties)
 ```
